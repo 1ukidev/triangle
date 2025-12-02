@@ -34,11 +34,11 @@ static void loop(void*);
 static void setupTriangle()
 {
     GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
-    glShaderSource(vertexShader, 1, &vertexShaderSource, NULL);
+    glShaderSource(vertexShader, 1, &vertexShaderSource, nullptr);
     glCompileShader(vertexShader);
 
     GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
-    glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL);
+    glShaderSource(fragmentShader, 1, &fragmentShaderSource, nullptr);
     glCompileShader(fragmentShader);
 
     shaderProgram = glCreateProgram();
@@ -80,11 +80,13 @@ static bool init()
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 0);
 #endif
 
-    constexpr double width = 1280;
-    constexpr double height = 720;
 
 #ifdef __EMSCRIPTEN__
-    emscripten_set_element_css_size("#canvas", width, height);
+    double width, height;
+    emscripten_get_element_css_size("#canvas", &width, &height);
+#else
+    constexpr double width = 1280;
+    constexpr double height = 720;
 #endif
 
     window = glfwCreateWindow((int)width, (int)height, "Cube", nullptr, nullptr);
