@@ -1,0 +1,8 @@
+{
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "cmake.buildDirectory": "${workspaceFolder}/vscode_build",
+    "clangd.arguments": [
+        "--compile-commands-dir=${workspaceFolder}/vscode_build"
+    ]
+}
