@@ -115,7 +115,7 @@ static bool init()
 static EM_BOOL onResize(int eventType, const EmscriptenUiEvent *uiEvent, void* userData)
 {
     glfwSetWindowSize(window, uiEvent->windowInnerWidth, uiEvent->windowInnerHeight);
-    return true;
+    return EM_TRUE;
 }
 #endif
 
@@ -147,7 +147,7 @@ int main(int, char**)
     }
 
 #ifdef __EMSCRIPTEN__
-    emscripten_set_resize_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, nullptr, false, onResize);
+    emscripten_set_resize_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, nullptr, EM_FALSE, onResize);
     emscripten_set_main_loop_arg(loop, nullptr, 0, EM_TRUE);
 #else
     while (!glfwWindowShouldClose(window))
